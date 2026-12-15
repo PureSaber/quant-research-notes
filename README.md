@@ -77,12 +77,26 @@ Clone sibling repositories under a workspace root and set:
 $env:QUANT_WORKSPACE_ROOT = "<workspace-root>"
 ```
 
-Use `quant-workspace/configs/desktop.workspace.yaml` for path resolution. Stack health:
+日常按 [26 仓平台清单](https://github.com/PureSaber/quant-workspace/blob/main/configs/platform.workspace.yaml) 定位仓库。安装 quant-workspace 后从共同父目录执行，根路径请换为实际位置：
+
+```powershell
+quant-workspace --config quant-workspace/configs/platform.workspace.yaml show
+```
+
+`desktop.workspace.yaml` 保留旧桌面布局，覆盖根目录也不会改变它的项目范围。下方命令仅适用于已配置的私有基础设施仓，检查 14 仓历史 M8 范围；阅读研究记录或打开 Studio 无需先执行。
 
 ```powershell
 cd quant-infra-workspace
 powershell -File scripts/health-check.ps1
 ```
+
+## 怎样保存一项可复查的研究
+
+1. 在 `validation/` 下为研究选择独立的日期目录，记录问题、数据截止日期、样本范围、基准与费用。链接运行编号、代码版本及可共享的回执。
+2. 同时写明通过和失败的候选、复核方法、结论边界及下一步。已有记录保留原日期，新证据另加链接。
+3. 在本页目录或对应主题页加入口。Studio 中按项目保存实验与笔记；若使用外部成果快照，还需在快照来源列表中登记文档并刷新，新增 Markdown 文件不会自动出现在网页上。
+
+M8 合约维护另见 [验证脚本](contracts/m8/validate_contracts.py)。从本仓根目录使用已安装 [锁定依赖](contracts/m8/requirements.lock) 的 Python 3.12 运行 `python contracts/m8/validate_contracts.py`，通过时输出 `M8 contracts: PASS`。检查对象是合约和固定样例。
 
 ## Conventions
 
