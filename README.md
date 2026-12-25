@@ -77,7 +77,7 @@ Clone sibling repositories under a workspace root and set:
 $env:QUANT_WORKSPACE_ROOT = "<workspace-root>"
 ```
 
-日常按 [26 仓平台清单](https://github.com/PureSaber/quant-workspace/blob/main/configs/platform.workspace.yaml) 定位仓库。安装 quant-workspace 后从共同父目录执行，根路径请换为实际位置：
+日常按[平台清单](https://github.com/PureSaber/quant-workspace/blob/main/configs/platform.workspace.yaml)定位仓库。安装 `quant-workspace` 后，在各仓库的共同父目录运行以下命令。
 
 ```powershell
 quant-workspace --config quant-workspace/configs/platform.workspace.yaml show
