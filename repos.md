@@ -1,23 +1,24 @@
 # Repository Map
 
-更新时间：2026-10-12。当前维护范围为26个核心仓库；下面同时保留学习工具、历史工作区和已归档兼容层。
-核心范围与M8的14仓不可变发布清单不同：新增研究项目及默认分支更新不会自动获得M8发布认证。
+日常维护范围见[平台清单](https://github.com/PureSaber/quant-workspace/blob/main/configs/platform.workspace.yaml)。[2026-12-25 快照](https://github.com/PureSaber/quant-workspace/blob/9968d1bed136f699d0e9778472ab702100ccf13f/configs/platform.workspace.yaml)收录 29 个仓库。
+M8 发布清单固定为 14 仓。下表另列汇率换算练习、历史工作区和已归档的兼容层。
 
 本批八项研究完整性升级的候选提交、实际入口和独立验收见
 [eight-upgrades-20261012](validation/eight-upgrades-20261012/README.md)。新增能力在 PR 中，合成验收与真实市场有效性分别声明。
 
-[机器可读能力清单](https://github.com/PureSaber/quant-workspace/blob/main/src/quant_workspace/capabilities.json)列出26仓的资产、功能、接口、数据状态、缺口和关系。[开发配置](https://github.com/PureSaber/quant-workspace/blob/main/configs/platform.workspace.yaml)与14仓发行配置分开；`quant-workspace capabilities --inventory`只能核验源码、提交和证据文件存在性。`platform-status`另外核对指定的环境、候选验收和发布指针，未观测服务保持未观测。四线新增入口和复核边界见[本轮交付记录](validation/four-lines-20261011/README.md)。
+[能力目录](https://github.com/PureSaber/quant-workspace/blob/main/src/quant_workspace/capabilities.json)列出各仓库的研究标的、功能、接口、数据状态和依赖关系。在 `quant-workspace` 根目录运行 `quant-workspace --config configs/platform.workspace.yaml capabilities --inventory` 核对源码、提交和证据文件。运行环境、候选验收和发布指针由 `platform-status` 核对。历史记录见[四线交付](validation/four-lines-20261011/README.md)。
 
 | Repo | Role | Key CLI |
 |------|------|---------|
-| quant-workspace | 路径解析、26仓能力清单、源码/环境/候选验收状态及不可变发布门禁 | `quant-workspace show/path/capabilities/platform-status/lab-config` |
+| quant-workspace | 路径解析、平台能力清单、源码/环境/候选验收状态及不可变发布门禁 | `quant-workspace show/path/capabilities/platform-status/lab-config` |
 | [quant-studio](https://github.com/PureSaber/quant-studio) | 本机统一总览、含期权、海外期货与三个公开数据源的研究模板及原生预检入口、显式运行、只读前向账户、原生事件账本及择时分折/发布展示 | `python -m quant_studio serve/check` |
 | quant-pipeline | 研究编排；本地持久任务、批次事务、租约和显式失败重试 | `quant-pipe run`、`python -m quant_pipeline.durable_client` |
 | quant-factors | 共享因子与完整公开族目录，分别声明输入要求及缓存边界 | `quant-factors compute/list`、`list --all --json` |
 | quant-portfolio | Multi-strategy allocator | `quant-portfolio status` |
 | quant-agent | 运行后QA、研究证据联邦与显式生命周期复核；不授予执行权限 | `quant-review run`、`quant-research-workflow federate` |
 | quant-execution | Deterministic execution, risk gate, matching and exact ledger | library API |
-| quant-crypto-basis | Fixture-certified crypto basis research | project CLI |
+| quant-crypto-basis | 现货与永续双腿的离线撮合、保证金和账本回放 | `qcb-run-fixture` |
+| [quant-crypto-research](https://github.com/PureSaber/quant-crypto-research) | 加密资产资金费、基差和换手成本研究 | `study.py`、`dynamic_carry.py`、`findings/` |
 | currency-converter | FX utility / warmup | `python -m currency_converter` |
 | sklearn-stock-trend | ML trend prediction | `st-train`, `st-walkforward` |
 | a-share-multifactor | Multi-factor equity research | `asm-fetch`, `asm-backtest` |
@@ -32,6 +33,7 @@
 | quant-regime | Market regime detector | `quant-regime detect`, `detect-multi` |
 | quant-risk-monitor | Portfolio risk alerts | `quant-risk check` |
 | quant-paper-sim | Paper trading simulator | `quant-paper step` |
+| [quant-cta](https://github.com/PureSaber/quant-cta) | 期货趋势、跨品种配仓和风险贡献研究 | `study.py`、`risk_study.py`、`findings/` |
 | quant-futures-spread | 原认证 fixture 保留；international 子项目提供独立海外期货研究 | `qfs-certified-backtest`、`python -m qfs_global.cli` |
 | [quant-options](https://github.com/PureSaber/quant-options) | 私有期权研究：定价、IV/Greeks、期权链、组合情景和账户回放 | `python -m quant_options.cli` |
 | [quant-swaps](https://github.com/PureSaber/quant-swaps) | 单币种利率互换、双曲线、抵押/敞口/CVA及离线清算账本 | `python -m quant_swaps.workbench` |
