@@ -46,8 +46,9 @@ M8状态保持`M8_SOFTWARE_RELEASE_COMPLETE / MARKET_DATA_GA_BLOCKED`。
 2026-10-01已通过QDK#28修复完整行动版本的首次receipt与重复采集回执契约，并通过QDK#29及Workspace#19接入跨仓回归。真实来源修订仍阻断，旧时间戳与旧账户没有改写。
 用户选择保留旧账户，验收后新建版本化账户。当前维护验收、r4登记回执及运行手册见[2026-10-01记录](validation/maintenance-20261001/README.md)；本目录9月26日材料及其中的active回执仅代表当时的冻结历史状态。
 
-当前风险研究仍是market统计代理，完整Barra描述子、宽截面数据及校准尚未完成；既有历史结果不支持策略优于买入持有。
-具体数据与统计边界见[历史验收](validation/risk-pit-20260926/VALIDATION.md)和[历史结果](validation/risk-pit-20260926/RESULTS.md)。
+2026-09-26 的[四只 ETF 历史试验](validation/risk-pit-20260926/VALIDATION.md)仅使用市场统计代理。[滚动验证结果](validation/risk-pit-20260926/RESULTS.md)未显示策略优于买入持有。
+
+研究个股风格和行业风险时，参见 quant-risk-monitor 的[因子风险模型](https://github.com/PureSaber/quant-risk-monitor/blob/main/docs/ADVANCED_FACTOR_RISK.md)，涵盖时点风格暴露、行业约束回归和独立留出期校准。
 
 衍生品扩展使用单独的 [冻结安装配置](https://github.com/PureSaber/quant-workspace/tree/main/profiles/derivatives-research)。新增 quant-options 仓库；海外期货复用 quant-futures-spread 的独立子项目。该阶段日常源码共 24 仓，历史 M8 仍为 14 仓。部署与模型边界见 [本轮验收](validation/derivatives-20261011.md)。
 
