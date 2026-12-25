@@ -1,6 +1,14 @@
 # Quant Research Notes
 
-最新：[2026-10-22 业务决定与研究门槛](BUSINESS_DIRECTION_20261022.md)、
+这里收录量化仓库群的研究方法、实验记录和跨仓验收证据。
+
+| 想做什么 | 从哪里开始 |
+|---|---|
+| 查找研究标的、方法和对应仓库 | [仓库地图](repos.md) · [工作区维护](WORKSPACE_GUIDE.md) |
+| 编写或更新项目说明 | [文档规范与 README 提纲](DOCUMENTATION.md) |
+| 记录一次研究或复核 | [实验记录模板](experiment-log/README.md) · [研究门槛](BUSINESS_DIRECTION_20261022.md) |
+
+阶段记录：[2026-10-22 业务决定与研究门槛](BUSINESS_DIRECTION_20261022.md)、
 [故障分级契约](FAILURE_HANDLING_20261022.md)、
 [Timing 与四 ETF 数据核验](validation/business-direction-20261022/README.md)。
 
@@ -42,9 +50,11 @@ Knowledge base and roadmap for the PureSaber quant research multi-repository wor
 | [validation/governance/](validation/governance/) | P0-P2治理结项、独立只读验收与公开证据清单 |
 | [P0_GITHUB_GOVERNANCE_CONTROLS.md](P0_GITHUB_GOVERNANCE_CONTROLS.md) | 14仓分支/tag平台保护与break-glass审计控制 |
 | [P2_GITHUB_METADATA_AND_LIFECYCLE.md](P2_GITHUB_METADATA_AND_LIFECYCLE.md) | 18仓GitHub元数据与deprecated shim归档证据 |
-| [experiment-log/](experiment-log/) | Short summaries of important runs |
+| [experiment-log/](experiment-log/) | 研究摘要、复核结论和记录模板 |
 
-## Repo stack（2026-10）
+## 历史仓库示例（2026-10）
+
+以下保留当时的项目说明。当前开发范围见[仓库地图](repos.md)。
 
 ```text
 currency-converter        → Python CLI warmup
@@ -92,24 +102,21 @@ powershell -File scripts/health-check.ps1
 
 ## 怎样保存一项可复查的研究
 
-1. 在 `validation/` 下为研究选择独立的日期目录，记录问题、数据截止日期、样本范围、基准与费用。链接运行编号、代码版本及可共享的回执。
+1. 在专题仓或本库按[实验记录模板](experiment-log/README.md)写一份研究记录。需要跨仓验收时，在 `validation/` 下另建日期目录并链接可共享的回执。
 2. 同时写明通过和失败的候选、复核方法、结论边界及下一步。已有记录保留原日期，新证据另加链接。
 3. 在本页目录或对应主题页加入口。Studio 中按项目保存实验与笔记；若使用外部成果快照，还需在快照来源列表中登记文档并刷新，新增 Markdown 文件不会自动出现在网页上。
 
 M8 合约维护另见 [验证脚本](contracts/m8/validate_contracts.py)。从本仓根目录使用已安装 [锁定依赖](contracts/m8/requirements.lock) 的 Python 3.12 运行 `python contracts/m8/validate_contracts.py`，通过时输出 `M8 contracts: PASS`。检查对象是合约和固定样例。
 
-## Conventions
+## 文档与工程约定
 
-- Config: YAML under `configs/`
-- Outputs: gitignored under `outputs/` or `output/`
-- CLI: `pip install -e .` then project-specific commands
-- Tests: `pytest -q` before push
+跨仓文档维护见[文档规范](DOCUMENTATION.md)。安装、测试、配置路径和输出目录以各仓 README 和维护指引为准。
 
 ## 机构研究扩展（2026-10-11）
 
 新增三类机构常见研究能力，交付记录见 [institutional-research-20261011](validation/institutional-research-20261011.md)。
 
-统一入口与合成输入用法见相邻仓库 [quant-workspace/profiles/institutional-research](../quant-workspace/profiles/institutional-research/README.md)。此增量提供离线合成验收、账户回放和独立 Studio 入口；真实市场数据与权限仍须明确提供。验收命令及边界见上述入口。
+统一入口与合成输入用法见相邻仓库 [quant-workspace/profiles/institutional-research](https://github.com/PureSaber/quant-workspace/blob/main/profiles/institutional-research/README.md)。此增量提供离线合成验收、账户回放和独立 Studio 入口；真实市场数据与权限仍须明确提供。验收命令及边界见上述入口。
 
 ## 研究证据升级（2026-10-12）
 

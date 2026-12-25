@@ -1,6 +1,6 @@
 # 工作区维护说明
 
-更新时间：2026-10-11。
+当前开发范围和历史发行边界见[仓库地图](repos.md)，维护文档见[统一规范](DOCUMENTATION.md)。下文保留 2026-10-11 的环境与历史验收记录。
 
 当前网页研究台使用 Quant Studio 的独立应用环境：数据集选择、配置保存、原生预检/运行、实验笔记及备份。统一操作说明以 [DAILY_WORKFLOW.md](https://github.com/PureSaber/quant-studio/blob/main/DAILY_WORKFLOW.md) 为准，部署以 [DEPLOYMENT.md](https://github.com/PureSaber/quant-studio/blob/main/DEPLOYMENT.md) 为准；本页只维护跨仓环境与历史保留规则，避免重复参数说明失同步。本机已部署 Tailscale 私有组网，实际客户端访问范围及待办见 [本阶段验收](validation/workbench-20261010.md)；普通上网 VPN 不代表异地可达。
 
@@ -15,7 +15,7 @@
 工作树clean只说明没有未提交改动，不代表本地HEAD等于远端默认分支，也不代表已安装环境匹配当前源码。
 仓库版本号、源码提交和研究登记是不同的身份，不能互相替代。
 
-当前低频维护另使用各应用独立环境，通过本地Studio设置连接已有输入；不将24仓不同历史发行锁强行合并。保存并重启后的配置与原生预检、A股缓存目录选择及暂缓项目见[本机收尾](validation/p0-p2-20261003/LOCAL_CLOSEOUT.md)。真实数据资料、大规模采集及宿主问题暂缓，ETF自动化保持`PAUSED`；日常源码与冻结账户仍分别维护。
+当前低频维护另使用各应用独立环境，通过本地Studio设置连接已有输入；保留当时 24 仓各自的历史发行锁。保存并重启后的配置与原生预检、A股缓存目录选择及暂缓项目见[本机收尾](validation/p0-p2-20261003/LOCAL_CLOSEOUT.md)。真实数据资料、大规模采集及宿主问题暂缓，ETF自动化保持`PAUSED`；日常源码与冻结账户仍分别维护。
 
 ## 日常源码同步
 
@@ -46,9 +46,10 @@ M8状态保持`M8_SOFTWARE_RELEASE_COMPLETE / MARKET_DATA_GA_BLOCKED`。
 2026-10-01已通过QDK#28修复完整行动版本的首次receipt与重复采集回执契约，并通过QDK#29及Workspace#19接入跨仓回归。真实来源修订仍阻断，旧时间戳与旧账户没有改写。
 用户选择保留旧账户，验收后新建版本化账户。当前维护验收、r4登记回执及运行手册见[2026-10-01记录](validation/maintenance-20261001/README.md)；本目录9月26日材料及其中的active回执仅代表当时的冻结历史状态。
 
-当前风险研究仍是market统计代理，完整Barra描述子、宽截面数据及校准尚未完成；既有历史结果不支持策略优于买入持有。
-具体数据与统计边界见[历史验收](validation/risk-pit-20260926/VALIDATION.md)和[历史结果](validation/risk-pit-20260926/RESULTS.md)。
+2026-09-26 的[四只 ETF 历史试验](validation/risk-pit-20260926/VALIDATION.md)仅使用市场统计代理。[滚动验证结果](validation/risk-pit-20260926/RESULTS.md)未显示策略优于买入持有。
 
-衍生品扩展使用单独的 [冻结安装配置](https://github.com/PureSaber/quant-workspace/tree/main/profiles/derivatives-research)。新增 quant-options 仓库；海外期货复用 quant-futures-spread 的独立子项目。日常源码共24仓，历史M8仍14仓。部署与模型边界见 [本轮验收](validation/derivatives-20261011.md)。
+研究个股风格和行业风险时，参见 quant-risk-monitor 的[因子风险模型](https://github.com/PureSaber/quant-risk-monitor/blob/main/docs/ADVANCED_FACTOR_RISK.md)，涵盖时点风格暴露、行业约束回归和独立留出期校准。
+
+衍生品扩展使用单独的 [冻结安装配置](https://github.com/PureSaber/quant-workspace/tree/main/profiles/derivatives-research)。新增 quant-options 仓库；海外期货复用 quant-futures-spread 的独立子项目。该阶段日常源码共 24 仓，历史 M8 仍为 14 仓。部署与模型边界见 [本轮验收](validation/derivatives-20261011.md)。
 
 免费来源扩展复用上述冻结安装配置；真实 Cboe、NSE、Deribit 输入与当前验收见 [免费源记录](validation/free-derivatives-20261011.md)。日常操作只维护 Studio 的 FREE_SOURCES.md，具体提交只维护 stack.json，避免多份文档各写一套默认参数。
