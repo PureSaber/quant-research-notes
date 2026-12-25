@@ -94,12 +94,12 @@
 | [quant-timing](https://github.com/PureSaber/quant-timing) | 指数仓位与风格择时、滚动验证和归因 | `quant-timing compare` |
 | [sklearn-stock-trend](https://github.com/PureSaber/sklearn-stock-trend) | 股票趋势预测与滚动验证 | `st-train`、`st-walkforward` |
 | [quant-stat-arb](https://github.com/PureSaber/quant-stat-arb) | 股票配对、统计套利与交易成本比较 | `python -m quant_stat_arb compare` |
-| [quant-cta](https://github.com/PureSaber/quant-cta) | 商品期货趋势、跨品种配置与风险贡献 | `study.py`、`findings/` |
+| [quant-cta](https://github.com/PureSaber/quant-cta) | 商品期货趋势、跨品种配置与风险贡献 | `study.py`、`risk_study.py`、`findings/` |
 | [quant-futures-spread](https://github.com/PureSaber/quant-futures-spread) | 国内期货价差、海外期货与指数基差、宏观资产研究 | `qfs-certified-backtest`、`international/`、`macro/` |
 | [quant-options](https://github.com/PureSaber/quant-options) | 期权定价、波动率曲面、组合回放与[可转债分析](https://github.com/PureSaber/quant-options/blob/main/docs/convertibles.md) | `quant-options portfolio`、`quant-options portfolio-replay` |
 | [quant-swaps](https://github.com/PureSaber/quant-swaps) | 利率互换、曲线、抵押品与信用估值调整 | `quant-swaps-workbench` |
-| [quant-crypto-research](https://github.com/PureSaber/quant-crypto-research) | 资金费、基差、连续对冲、四币多空和季度交割 | `study.py`、`dynamic_carry.py`、`relative.py` |
-| [quant-crypto-basis](https://github.com/PureSaber/quant-crypto-basis) | 现货与永续合约的离线基差策略和账本回放 | `qcb-run-fixture` |
+| [quant-crypto-research](https://github.com/PureSaber/quant-crypto-research) | 资金费、基差、换手成本、连续对冲、四币多空和季度交割 | `study.py`、`dynamic_carry.py`、`relative.py`、`findings/` |
+| [quant-crypto-basis](https://github.com/PureSaber/quant-crypto-basis) | 现货与永续合约的双腿离线撮合、保证金和账本回放 | `qcb-run-fixture` |
 
 ### 共享研究与账户工具
 
@@ -119,7 +119,7 @@
 | 仓库 | 研究内容或职责 | 常用入口 |
 |---|---|---|
 | [quant-studio](https://github.com/PureSaber/quant-studio) | 选择数据集和研究模板，运行方案与查看账户 | `python -m quant_studio serve` |
-| [quant-workspace](https://github.com/PureSaber/quant-workspace) | 解析项目路径，查询能力、环境与发布状态 | `quant-workspace capabilities --inventory`、`quant-workspace platform-status` |
+| [quant-workspace](https://github.com/PureSaber/quant-workspace) | 解析项目路径，查询能力、环境与验收状态，管理不可变发布 | `quant-workspace show/path/capabilities/platform-status/lab-config` |
 | [quant-pipeline](https://github.com/PureSaber/quant-pipeline) | 编排跨仓任务，管理研究队列与运行记录 | `quant-pipe run` |
 | [quant-lab](https://github.com/PureSaber/quant-lab) | 登记实验、扫描研究目录和导出看板 | `quant-lab scan`、`quant-lab export html` |
 | [quant-report-hub](https://github.com/PureSaber/quant-report-hub) | 绘制净值与价差图，复算账户损益与归因 | `quant-report`、`python -m quant_report_hub.portfolio_attribution` |
@@ -152,6 +152,8 @@ a-share-multifactor ── 委托 ──► quant-execution ── 成交回报 
 ## 当前开发范围与历史发行
 
 [2026-12-25 开发清单快照](https://github.com/PureSaber/quant-workspace/blob/9968d1bed136f699d0e9778472ab702100ccf13f/configs/platform.workspace.yaml)共 29 仓。与 2026-10-12 的 26 仓相比，新增商品期货 CTA、加密资产研究和股票趋势预测。日常开发查[最新配置](https://github.com/PureSaber/quant-workspace/blob/main/configs/platform.workspace.yaml)和[能力清单](https://github.com/PureSaber/quant-workspace/blob/main/src/quant_workspace/capabilities.json)。
+
+在 `quant-workspace` 根目录运行 `quant-workspace --config configs/platform.workspace.yaml capabilities --inventory`，核对本地源码、提交和证据文件。用 `platform-status` 核对运行环境、候选验收和发布指针。
 
 环境与版本管理见[工作区维护](WORKSPACE_GUIDE.md)，更新仓库说明见[文档规范](DOCUMENTATION.md)。发行与市场数据验收按 [M8 的 14 仓发布记录](validation/m8/M8_STATUS.md)和 [M9 里程碑](https://github.com/PureSaber/quant-research-notes/milestone/1)查阅。
 
