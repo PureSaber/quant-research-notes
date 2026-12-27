@@ -33,6 +33,12 @@
 
 先在因子仓做[动量与低波动增量检验](https://github.com/PureSaber/quant-factors/blob/main/docs/momentum-low-volatility.md)，再在量选做[持仓与成本对照](https://github.com/PureSaber/a-share-multifactor/blob/main/docs/momentum-low-volatility.md)。比较两次 IC 前，统一股票池、预测期和收益起点。量选可用的共享因子以其环境内的 `python -m quant_factors.cli list --json` 为准。
 
+### 对照不同选股规则和跨市场组合
+
+想知道换一套选股规则后，收益差异有多少来自交易成本，可以从 `quant-strategy-adapters` 的 `research/README.md` 进入独立回放。固定输入、基准和成交时点，先复核原规则的名单与逐日净值，再改变规则或费用。对照 ETF 轮动和跨市场组合时，分别记录交易日历、缺失行情、币种和风险预算。
+
+代码与本地数据分开维护。已观察的历史区间只能用于回顾，运行回放不会自动更新日常模拟账户或任务。
+
 ### 市场状态与择时
 
 **给模型仓位加上市场状态上限，哪些交易日会减仓？**
@@ -108,7 +114,7 @@
 | [quant-data-kit](https://github.com/PureSaber/quant-data-kit) | 行情与财报接入、校验、快照和版本目录 | `qdk-research-intake`、`qdk-catalog list` |
 | [quant-factors](https://github.com/PureSaber/quant-factors) | 共享因子计算、目录和筛选 | `quant-factors list --all --json` |
 | [quant-regime](https://github.com/PureSaber/quant-regime) | 识别市场状态、构造历史状态序列与仓位系数 | `quant-regime detect`、`quant-regime history` |
-| [quant-strategy-adapters](https://github.com/PureSaber/quant-strategy-adapters) | 多市场 CTA 风险预算、SEC 年报事件与冻结预测回放 | `strategy-adapters portfolio-trend`、`strategy-adapters forecast-replay` |
+| [quant-strategy-adapters](https://github.com/PureSaber/quant-strategy-adapters) | 多市场 CTA、SEC 年报事件、冻结预测及独立选股与组合回放 | `strategy-adapters portfolio-trend`、`strategy-adapters forecast-replay`、`research/README.md` |
 | [quant-portfolio](https://github.com/PureSaber/quant-portfolio) | 多策略资金配置、权重优化与组合回放 | `quant-portfolio status`、`scripts/run_strategy_demo.py` |
 | [quant-risk-monitor](https://github.com/PureSaber/quant-risk-monitor) | 目标组合与订单检查、风险预算和账户告警 | `quant-risk check`、`quant-risk check-layered` |
 | [quant-execution](https://github.com/PureSaber/quant-execution) | 交易规则、模拟撮合、费用、结算与账本 | `DeterministicRunEngine.replay` |
