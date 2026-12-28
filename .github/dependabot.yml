@@ -22,6 +22,10 @@ updates:
       time: "04:00"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 10
+    # coverage 7.17 dropped Python 3.10. Remove this rule when M8 drops 3.10.
+    ignore:
+      - dependency-name: "coverage"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
     groups:
       python-dependencies:
         patterns:
